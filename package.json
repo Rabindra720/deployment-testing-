@@ -1,9 +1,10 @@
+
 {
-  "name": "shopping-library-unit-tests",
+  "name": "warehouse-library-unit-tests",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Selected unit tests for the AT00CK37-3004 JavaScript utility library, using an online shopping application as the test context.",
+  "description": "Automated unit tests for the AT00CK37-3004 JavaScript utility library using a Smart Warehouse and Inventory Management System as the application context.",
   "scripts": {
     "test": "mocha \"tests/**/*.test.js\"",
     "coverage": "c8 --reporter=text --reporter=lcov mocha \"tests/**/*.test.js\""

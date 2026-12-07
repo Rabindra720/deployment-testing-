@@ -1,37 +1,47 @@
-# Application and MoSCoW prioritization
+# Application and MoSCoW Prioritization
 
-## Chosen application
+## Chosen Application
 
-The hypothetical application is an online shopping and order management system. Customers browse products, add products to a cart, provide contact information and place orders. The application calculates line totals and order totals, validates customer information and displays order dates. An administrator can group orders by status.
+The selected imaginary application is a Smart Warehouse and Inventory Management System. The system assists warehouse employees in managing inventory quantities, calculating inventory values, searching product records, organizing products into categories, tracking delivery dates and validating supplier information.
 
-The application is not implemented in this exercise. It is used only to justify which library functions are important to test.
+The application is not implemented in this exercise. It provides a practical context for prioritizing and testing JavaScript utility functions.
 
-## MoSCoW prioritization
+## MoSCoW Prioritization
 
-The prioritization is based on the hypothetical application's requirements. It covers the library functions and files relevant to this scenario; it does not claim that every function in the original library was tested.
-
-| Priority | File | Function(s) | Reason |
+| Priority | Source file | Functions | Justification |
 |---|---|---|---|
-| Must have | `math/basicMathUtils.js` | `add`, `subtract`, `multiply`, `divide` | Price calculations and discounts are central to checkout. |
-| Must have | `math/statisticsUtils.js` | `sum` | The cart total must be calculated. |
-| Must have | `arrays/searchArrayUtils.js` | `contains` | Product lookup must correctly identify a product in a list. |
-| Should have | `collections/groupCollectionUtils.js` | `groupBy` | Administrators may group orders by status. |
-| Should have | `dates/formatDateUtils.js` | `formatDate` | Order dates need a readable date format. |
-| Must have | `validation/emailValidationUtils.js` | `isEmail` | Customer contact information must be checked. |
-| Must have | `validation/numberValidationUtils.js` | `isInteger` | Product quantities should be whole numbers. |
-| Could have | `strings/caseUtils.js`, `strings/formatUtils.js` | All functions in these files | Display-name and product-label formatting is useful but not essential to checkout. |
-| Could have | `arrays/sortArrayUtils.js`, `arrays/transformArrayUtils.js` | All functions in these files | Sorting and transforming product lists are useful enhancements. |
-| Won't have | `logic/truthTableUtils.js` | All functions in this file | Generating truth tables has no direct requirement in this shopping scenario. |
-| Won't have | `conversion/temperatureUtils.js` | All functions in this file | Temperature conversion is unrelated to the selected application. |
-| Won't have | `misc/colorUtils.js` | All functions in this file | Color conversion is not needed for the selected checkout requirements. |
+| Must Have | `math/basicMathUtils.js` | `add`, `subtract`, `multiply`, `divide` | Accurate stock quantities and inventory cost calculations are essential. |
+| Must Have | `math/statisticsUtils.js` | `sum` | Calculates total stock quantities and inventory values. |
+| Must Have | `arrays/searchArrayUtils.js` | `contains` | Identifies existing products in inventory records. |
+| Must Have | `collections/groupCollectionUtils.js` | `groupBy` | Organizes products into inventory categories. |
+| Must Have | `validation/emailValidationUtils.js` | `isEmail` | Validates supplier contact information. |
+| Must Have | `validation/numberValidationUtils.js` | `isInteger` | Checks whether stock quantities are whole numbers. |
+| Should Have | `dates/formatDateUtils.js` | `formatDate` | Displays delivery and shipment dates consistently. |
+| Should Have | `collections/groupCollectionUtils.js` | `partition` | Separates low-stock products from products with sufficient stock. |
+| Could Have | `strings/caseUtils.js`, `strings/formatUtils.js` | All functions | Improves the presentation of product names and labels. |
+| Could Have | `arrays/sortArrayUtils.js`, `arrays/transformArrayUtils.js` | All functions | Supports additional inventory sorting and data transformation. |
+| Won't Have | `logic/truthTableUtils.js` | All functions | Truth table generation is outside the warehouse requirements. |
+| Won't Have | `conversion/temperatureUtils.js` | All functions | Temperature-controlled storage is outside the current application scope. |
+| Won't Have | `misc/colorUtils.js` | All functions | Color conversion is unnecessary for core warehouse operations. |
 
-## Selected 10 functions
+## Selected Ten Functions
 
-The ten most critical functions selected for unit testing are `add`, `subtract`, `multiply`, `divide`, `sum`, `contains`, `groupBy`, `formatDate`, `isEmail` and `isInteger`. The selection includes checkout calculations, product lookup, order administration, order date display and customer input validation.
+The following ten functions are selected for automated unit testing:
 
-## Files tested and not tested
+1. `add`
+2. `subtract`
+3. `multiply`
+4. `divide`
+5. `sum`
+6. `contains`
+7. `groupBy`
+8. `formatDate`
+9. `isEmail`
+10. `isInteger`
 
-The tests import and execute functions from these seven source files:
+The selection focuses on inventory calculations, product identification, inventory organization, date formatting and input validation.
+
+## Files Included in Unit Testing
 
 - `src/math/basicMathUtils.js`
 - `src/math/statisticsUtils.js`
@@ -41,4 +51,10 @@ The tests import and execute functions from these seven source files:
 - `src/validation/emailValidationUtils.js`
 - `src/validation/numberValidationUtils.js`
 
-The remaining 43 source files are not included in the unit-test scope. They were excluded because their functions are not among the ten most critical functions for the selected application's core workflow, or their features were categorized as Could have or Won't have. This is a scoped test exercise, not a complete verification of the library.
+## Files Excluded from Unit Testing
+
+The remaining 43 source files are outside the selected unit-testing scope. Their functions were not selected because they have lower relevance to the core warehouse operations or are outside the current application requirements.
+
+The `partition()` function was inspected and a defect was reported, but it is not included in the ten selected unit-tested functions.
+
+This exercise provides focused testing rather than complete verification of the original utility library.

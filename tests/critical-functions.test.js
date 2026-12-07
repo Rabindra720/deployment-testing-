@@ -9,7 +9,7 @@ import { sum } from '../src/math/statisticsUtils.js';
 import { isEmail } from '../src/validation/emailValidationUtils.js';
 import { isInteger } from '../src/validation/numberValidationUtils.js';
 
-describe('1. add(a, b) - order total calculations', () => {
+describe('1. add(a, b) - stock quantity calculations', () => {
   it('returns the first value when the second value is zero', () => {
     assert.equal(add(12, 0), 12);
   });
@@ -27,7 +27,7 @@ describe('1. add(a, b) - order total calculations', () => {
   });
 });
 
-describe('2. subtract(a, b) - discounts and price differences', () => {
+describe('2. subtract(a, b) - 	stock deductions', () => {
   it('subtracts a smaller value from a larger value', () => {
     assert.equal(subtract(20, 7), 13);
   });
@@ -45,7 +45,7 @@ describe('2. subtract(a, b) - discounts and price differences', () => {
   });
 });
 
-describe('3. multiply(a, b) - line item totals', () => {
+describe('3. multiply(a, b) - inventory value calculations', () => {
   it('multiplies unit price by quantity', () => {
     assert.equal(multiply(4.5, 3), 13.5);
   });
@@ -63,7 +63,7 @@ describe('3. multiply(a, b) - line item totals', () => {
   });
 });
 
-describe('4. divide(a, b) - unit price calculations', () => {
+describe('4. divide(a, b) - average unit cost calculations', () => {
   it('returns one when numerator and denominator are both one', () => {
     assert.equal(divide(1, 1), 1);
   });
@@ -81,8 +81,8 @@ describe('4. divide(a, b) - unit price calculations', () => {
   });
 });
 
-describe('5. sum(arr) - shopping cart total', () => {
-  it('sums several item prices', () => {
+describe('5. sum(arr) - total inventory calculations', () => {
+  it('sums several stock quantities', () => {
     assert.equal(sum([10, 15, 5]), 30);
   });
 
@@ -94,7 +94,7 @@ describe('5. sum(arr) - shopping cart total', () => {
     assert.equal(sum([20, -5, 2]), 17);
   });
 
-  it.skip('returns zero for an empty cart (known defect: reduce has no initial value)', () => {
+  it.skip('returns zero for an empty inventory list (known defect: reduce has no initial value)', () => {
     assert.equal(sum([]), 0);
   });
 });
@@ -117,7 +117,7 @@ describe('6. contains(arr, value) - product lookup', () => {
   });
 });
 
-describe('7. groupBy(arr, key) - order status grouping', () => {
+describe('7. groupBy(arr, key) - shipment status grouping', () => {
   it('groups objects when every key value is different', () => {
     const orders = [
       { id: 1, status: 'new' },
@@ -142,7 +142,7 @@ describe('7. groupBy(arr, key) - order status grouping', () => {
   });
 });
 
-describe('8. formatDate(date) - order date display', () => {
+describe('8. formatDate(date) - shipment date display', () => {
   it('formats a date as YYYY-MM-DD', () => {
     const date = new Date(2026, 0, 5, 12, 0, 0);
     assert.equal(formatDate(date), '2026-01-05');
@@ -159,17 +159,17 @@ describe('8. formatDate(date) - order date display', () => {
   });
 });
 
-describe('9. isEmail(str) - customer email validation', () => {
+describe('9. isEmail(str) - supplier email validation', () => {
   it('returns a boolean value', () => {
-    assert.equal(typeof isEmail('customer@example.com'), 'boolean');
+    assert.equal(typeof isEmail('supplier@example.com'), 'boolean');
   });
 
   it.skip('accepts a normal email address (known defect: implementation returns false)', () => {
-    assert.equal(isEmail('customer@example.com'), true);
+    assert.equal(isEmail('supplier@example.com'), true);
   });
 
   it.skip('rejects a string without an at-sign (known defect: implementation returns true)', () => {
-    assert.equal(isEmail('customer.example.com'), false);
+    assert.equal(isEmail('	supplier.example.com'), false);
   });
 });
 
